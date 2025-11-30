@@ -4,6 +4,7 @@ import {
   getSubscribers,
   unsubscribeNewsletter,
 } from '../controllers/newsletterController.js';
+import { protect, isAdmin } from '../middlewares/auth.js';
 
 const router = express.Router();
 
@@ -14,6 +15,6 @@ router.post('/subscribe', subscribeNewsletter);
 router.post('/unsubscribe', unsubscribeNewsletter);
 
 // GET - Get all subscribers (admin)
-router.get('/', getSubscribers);
+router.get('/', protect, isAdmin, getSubscribers);
 
 export default router;

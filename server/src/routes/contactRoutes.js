@@ -5,6 +5,7 @@ import {
   getContactById,
   deleteContact,
 } from '../controllers/contactController.js';
+import { protect, isAdmin } from '../middlewares/auth.js';
 
 const router = express.Router();
 
@@ -12,12 +13,12 @@ const router = express.Router();
 router.post('/', createContact);
 
 // GET - Retrieve all contacts (admin)
-router.get('/', getContacts);
+router.get('/', protect, isAdmin, getContacts);
 
 // GET - Retrieve specific contact (admin)
-router.get('/:id', getContactById);
+router.get('/:id', protect, isAdmin, getContactById);
 
 // DELETE - Delete contact (admin)
-router.delete('/:id', deleteContact);
+router.delete('/:id', protect, isAdmin, deleteContact);
 
 export default router;

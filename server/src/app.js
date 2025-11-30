@@ -10,6 +10,7 @@ import newsletterRoutes from './routes/newsletterRoutes.js';
 import serviceRoutes from './routes/serviceRoutes.js';
 import portfolioRoutes from './routes/portfolioRoutes.js';
 import testimonialRoutes from './routes/testimonialRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 dotenv.config();
 
@@ -45,6 +46,7 @@ app.use(`${apiPrefix}/newsletter`, newsletterRoutes);
 app.use(`${apiPrefix}/services`, serviceRoutes);
 app.use(`${apiPrefix}/portfolio`, portfolioRoutes);
 app.use(`${apiPrefix}/testimonials`, testimonialRoutes);
+app.use(`${apiPrefix}/auth`, authRoutes);
 
 // Welcome route
 app.get('/', (req, res) => {
@@ -58,6 +60,7 @@ app.get('/', (req, res) => {
       services: `${apiPrefix}/services`,
       portfolio: `${apiPrefix}/portfolio`,
       testimonials: `${apiPrefix}/testimonials`,
+      auth: `${apiPrefix}/auth`,
     },
   });
 });

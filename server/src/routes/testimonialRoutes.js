@@ -6,6 +6,7 @@ import {
   updateTestimonial,
   deleteTestimonial,
 } from '../controllers/testimonialController.js';
+import { protect, isAdmin } from '../middlewares/auth.js';
 
 const router = express.Router();
 
@@ -16,12 +17,12 @@ router.get('/', getTestimonials);
 router.get('/:id', getTestimonialById);
 
 // POST - Create testimonial (admin)
-router.post('/', createTestimonial);
+router.post('/', protect, isAdmin, createTestimonial);
 
 // PUT - Update testimonial (admin)
-router.put('/:id', updateTestimonial);
+router.put('/:id', protect, isAdmin, updateTestimonial);
 
 // DELETE - Delete testimonial (admin)
-router.delete('/:id', deleteTestimonial);
+router.delete('/:id', protect, isAdmin, deleteTestimonial);
 
 export default router;

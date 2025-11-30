@@ -9,6 +9,7 @@ import { TestimonialsSection } from './sections/TestimonialsSection';
 import { CallToActionSection } from './sections/CallToActionSection';
 import { ContactSection } from './sections/ContactSection';
 import './styles/index.css';
+import AdminRoutes from './admin/AdminRoutes.jsx';
 
 function App() {
   return (
@@ -19,6 +20,8 @@ function App() {
       </Helmet>
       <div className="flex flex-col min-h-screen">
         <Navbar />
+        {/* Admin Routes are registered alongside the public page; BrowserRouter wraps App in main.jsx */}
+        <AdminRoutes />
         <main className="flex-grow">
           <section id="home">
             <HeroSection />
