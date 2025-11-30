@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #a855f7;
+  --secondary-color: #1e1b4b;
+  --accent-color: #ec4899;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans text-gray-900 bg-white;
+}
+
+* {
+  @apply transition-colors duration-300;
+}
+
+/* Animation classes */
+.fade-in {
+  @apply animate-fadeIn;
+}
+
+.slide-in-up {
+  @apply animate-slideInUp;
+}
+
+/* Utility classes */
+.container-custom {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-16 sm:py-20 lg:py-24;
+}
+
+.btn-base {
+  @apply px-6 py-2 rounded-lg font-semibold transition-all duration-300 inline-block;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent;
+}
